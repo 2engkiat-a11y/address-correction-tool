@@ -37,7 +37,7 @@ function initMap() {
 
   L.tileLayer(ONEMAP_TILE_URL, {
     detectRetina: true,
-    maxZoom: 28,
+    maxZoom: 21,
     maxNativeZoom: 19,
     minZoom: 11,
     attribution:
@@ -160,7 +160,7 @@ function placeOriginalMarker(lat, lng, label) {
       shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
       iconSize: [25, 41],
       iconAnchor: [12, 41],
-      popupAnchor: [0, -38],
+      popupAnchor: [0, -41],
       className: "original-marker",
     }),
   })
@@ -177,6 +177,7 @@ function onMapClick(e) {
   }
 
   correctedLatLng = e.latlng;
+  originalMarker.closePopup();
 
   if (correctedMarker) {
     correctedMarker.setLatLng(correctedLatLng);
@@ -188,7 +189,7 @@ function onMapClick(e) {
         shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
         iconSize: [25, 41],
         iconAnchor: [12, 41],
-        popupAnchor: [0, -38],
+        popupAnchor: [0, -41],
         className: "corrected-marker",
       }),
     }).addTo(map);
