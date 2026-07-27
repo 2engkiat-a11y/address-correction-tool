@@ -226,19 +226,19 @@ html, body {
   top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  background: #14532d;
-  color: #fff;
+  background: #dcfce7;
+  color: #14532d;
   padding: 22px 32px;
   border-radius: 16px;
   font-size: 19px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   z-index: 2000;
   transition: top 0.3s ease;
   width: 90vw;
   max-width: 480px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(20, 83, 45, 0.2);
 }
 
 .snackbar.show {
