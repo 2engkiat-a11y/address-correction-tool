@@ -37,7 +37,8 @@ function initMap() {
 
   L.tileLayer(ONEMAP_TILE_URL, {
     detectRetina: true,
-    maxZoom: 19,
+    maxZoom: 21,
+    maxNativeZoom: 19,
     minZoom: 11,
     attribution:
       '<img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" style="height:20px;vertical-align:middle;" alt="OneMap"> ' +
@@ -159,6 +160,8 @@ function placeOriginalMarker(lat, lng, label) {
       shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
       iconSize: [25, 41],
       iconAnchor: [12, 41],
+      popupAnchor: [0, -38],
+      className: "original-marker",
     }),
   })
     .addTo(map)
@@ -185,6 +188,7 @@ function onMapClick(e) {
         shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
         iconSize: [25, 41],
         iconAnchor: [12, 41],
+        popupAnchor: [0, -38],
         className: "corrected-marker",
       }),
     }).addTo(map);

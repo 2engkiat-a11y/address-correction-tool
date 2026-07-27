@@ -84,20 +84,43 @@ html, body {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #fff;
-  color: var(--zig-blue);
+  background: var(--zig-blue);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 15px;
-  font-style: italic;
-  letter-spacing: -0.5px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
-.logo-mark::after {
-  content: "";
+.logo-text {
+  color: #fff;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.logo-i {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 6px;
+  margin: 0 1px;
+}
+
+.logo-stem {
+  width: 5px;
+  height: 14px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 6px;
+  background: var(--zig-gold);
+  border-radius: 50%;
+  margin-bottom: 3px;
+  transform: rotate(-15deg);
 }
 
 .hero-text h1 {
@@ -163,7 +186,8 @@ html, body {
 }
 
 .status-line.ok {
-  color: var(--zig-green);
+  color: var(--zig-blue-dark);
+  font-weight: 700;
 }
 
 .instructions {
@@ -379,4 +403,8 @@ html, body {
 /* Leaflet marker popups readability on mobile */
 .leaflet-popup-content {
   font-size: 13px;
+}
+
+.original-marker {
+  filter: grayscale(100%) brightness(0.95);
 }
