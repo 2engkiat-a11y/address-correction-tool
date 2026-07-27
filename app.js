@@ -91,6 +91,7 @@ function clearOriginal() {
 // ---- Search flow ----
 searchForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+  searchInput.blur();
   const raw = searchInput.value.trim();
   if (!raw) return;
 
