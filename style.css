@@ -38,7 +38,7 @@ html, body {
 /* Hero */
 .hero {
   background: linear-gradient(135deg, var(--zig-blue-dark) 0%, var(--zig-blue) 55%, var(--zig-blue-light) 100%);
-  padding: 16px 16px 20px;
+  padding: 12px 16px;
   position: relative;
   overflow: hidden;
 }
@@ -54,24 +54,6 @@ html, body {
   pointer-events: none;
 }
 
-.hero-badge {
-  margin-bottom: 10px;
-}
-
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-  backdrop-filter: blur(4px);
-}
-
 .hero-main {
   display: flex;
   align-items: center;
@@ -81,9 +63,9 @@ html, body {
 
 .logo-mark {
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--zig-blue);
   display: flex;
   align-items: center;
@@ -94,7 +76,7 @@ html, body {
 .logo-text {
   color: #fff;
   font-weight: 800;
-  font-size: 21px;
+  font-size: 17px;
   letter-spacing: -0.5px;
 }
 
@@ -103,38 +85,45 @@ html, body {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  width: 6px;
+  width: 5px;
   margin: 0 1px;
 }
 
 .logo-stem {
-  width: 5px;
-  height: 14px;
+  width: 4px;
+  height: 11px;
   background: #fff;
   border-radius: 2px;
 }
 
 .logo-dot {
-  width: 8px;
-  height: 6px;
+  width: 7px;
+  height: 5px;
   background: var(--zig-gold);
   border-radius: 50%;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   transform: rotate(-15deg);
+}
+
+.hero-text {
+  min-width: 0;
 }
 
 .hero-text h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   color: #fff;
   letter-spacing: -0.2px;
 }
 
 .hero-text p {
-  margin: 2px 0 0;
-  font-size: 12.5px;
+  margin: 1px 0 0;
+  font-size: 12px;
   color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .search-row {
