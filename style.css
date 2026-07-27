@@ -223,21 +223,22 @@ html, body {
 /* Snackbar */
 .snackbar {
   position: fixed;
-  top: -80px;
+  top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1c1c28;
+  background: #14532d;
   color: #fff;
-  padding: 12px 20px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  padding: 22px 32px;
+  border-radius: 16px;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   z-index: 2000;
   transition: top 0.3s ease;
-  max-width: 90vw;
+  width: 90vw;
+  max-width: 480px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .snackbar.show {
