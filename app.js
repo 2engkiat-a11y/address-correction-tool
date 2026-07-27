@@ -37,7 +37,7 @@ function initMap() {
 
   L.tileLayer(ONEMAP_TILE_URL, {
     detectRetina: true,
-    maxZoom: 21,
+    maxZoom: 28,
     maxNativeZoom: 19,
     minZoom: 11,
     attribution:
