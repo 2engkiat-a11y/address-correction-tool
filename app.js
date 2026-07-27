@@ -37,8 +37,7 @@ function initMap() {
 
   L.tileLayer(ONEMAP_TILE_URL, {
     detectRetina: true,
-    maxZoom: 21,
-    maxNativeZoom: 19,
+    maxZoom: 19,
     minZoom: 11,
     attribution:
       '<img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" style="height:20px;vertical-align:middle;" alt="OneMap"> ' +
