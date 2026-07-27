@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Singapore Address Correction Tool</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="snackbar" class="snackbar" role="status" aria-live="polite">Updated Location Sent</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="badge-pill">📍 Singapore Only</span>
+      </div>
+      <div class="hero-main">
+        <div class="logo-mark" aria-hidden="true">zig</div>
+        <div class="hero-text">
+          <h1>Address Correction Tool</h1>
+          <p>Flag a wrong location and mark where it should actually be</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="searchForm" class="search-row" autocomplete="off">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Enter postal code, address, or lat,long"
+        aria-label="Enter postal code, address, or lat,long"
+        required
+      />
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+    <p id="searchStatus" class="status-line" aria-live="polite"></p>
+    <p id="instructions" class="instructions" hidden>
+      Tap anywhere on the map to mark the correct location, then press
+      <strong>Confirm</strong>.
+    </p>
+  </header>
+
+  <main id="map"></main>
+
+  <div class="confirm-bar" id="confirmBar" hidden>
+    <button type="button" id="confirmBtn">Confirm</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <h2 id="modalTitle">Confirm Location Update</h2>
+
+    <p class="modal-field">
+      <span class="modal-label">New location (lat, long)</span>
+      <span id="modalLatLng" class="modal-value"></span>
+    </p>
+
+    <label class="field-label" for="emailInput">Company email</label>
+    <input
+      type="email"
+      id="emailInput"
+      placeholder="you@comfortdelgro.com"
+      autocomplete="email"
+    />
+    <p id="emailError" class="field-error" hidden></p>
+
+    <label class="field-label" for="remarksInput">Remarks / reason (optional)</label>
+    <textarea
+      id="remarksInput"
+      rows="3"
+      placeholder="e.g. building demolished, wrong block number"
+    ></textarea>
+
+    <div class="modal-actions">
+      <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+      <button type="button" id="confirmSubmitBtn" class="btn-primary">Confirm Submission</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

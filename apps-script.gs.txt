@@ -1,0 +1,59 @@
+/**
+ * Address Correction Tool — backend
+ *
+ * SETUP (one-time):
+ * 1. Create a new Google Sheet (or open an existing one you want to use).
+ * 2. In the Sheet, go to Extensions > Apps Script.
+ * 3. Delete any starter code in Code.gs and paste in everything below this comment block.
+ * 4. Click Deploy > New deployment.
+ *    - Select type: "Web app"
+ *    - Description: anything, e.g. "Address correction intake"
+ *    - Execute as: "Me"
+ *    - Who has access: "Anyone"
+ * 5. Click Deploy, authorize the script when prompted, then copy the "Web app URL".
+ * 6. Paste that URL into app.js as the value of APPS_SCRIPT_URL.
+ *
+ * The first submission will auto-create a header row if the sheet is empty.
+ *
+ * To export the collected data as Excel, use the Sheet's own
+ * File > Download > Microsoft Excel (.xlsx), or share this direct link with
+ * whoever has viewer access to the sheet:
+ *   https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=xlsx
+ * (replace {SHEET_ID} with the ID from the sheet's URL)
+ */
+
+const HEADERS = [
+  "Timestamp",
+  "Email",
+  "Search Input",
+  "Original Lat",
+  "Original Lng",
+  "Corrected Lat",
+  "Corrected Lng",
+  "Remarks",
+];
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+  }
+
+  const data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    data.timestamp || new Date().toISOString(),
+    data.email || "",
+    data.searchInput || "",
+    data.originalLat != null ? data.originalLat : "",
+    data.originalLng != null ? data.originalLng : "",
+    data.correctedLat != null ? data.correctedLat : "",
+    data.correctedLng != null ? data.correctedLng : "",
+    data.remarks || "",
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
